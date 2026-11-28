@@ -1,0 +1,43 @@
+import {homedir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const {chromium}=await import(process.env.BID_COMPASS_PLAYWRIGHT_MODULE||pathToFileURL(join(homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs')).href);
+import {mkdirSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {publicNotices} from '../lib/public-data.mjs';
+const base=process.env.BID_COMPASS_TEST_URL||'http://127.0.0.1:5173';
+const browser=await chromium.launch({channel:'msedge',headless:true});
+mkdirSync('outputs',{recursive:true});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:1050}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base,{waitUntil:'networkidle'});
+ const bootstrap=await (await page.request.get(base+'/api/bootstrap')).json();assert(bootstrap.user.isGuest);assert(bootstrap.data.regressionResultCount>=2211,JSON.stringify(bootstrap));
+ await page.getByRole('button',{name:'모델 학습',exact:true}).click();
+ await page.getByRole('status').filter({hasText:'학습 60건'}).waitFor({timeout:60000});assert.equal(await page.getByLabel('ANN 은닉층 구성').count(),0);
+ const trainedResponse=page.waitForResponse(r=>r.url().endsWith('/api/train')&&r.status()===200,{timeout:90000});
+ await page.getByRole('button',{name:'60건 학습 실행',exact:true}).click();const model=await (await trainedResponse).json();
+ assert.equal(model.predictionType,'regression');assert.equal(model.trainingConfig.baseAmountTransform,'raw-won');assert.equal(model.model.type,'ridge-regression');assert.equal(model.report.trainCount,60);assert.equal(model.report.testCount,20);
+ await page.getByRole('cell',{name:'Ridge 회귀',exact:true}).waitFor();await page.screenshot({path:'outputs/regression-model-desktop.png',fullPage:true});
+ const headers={Origin:base};
+ for(const count of [30,200]){const response=await page.request.post(base+'/api/train',{headers,data:{trainingCount:count}});assert(response.ok(),await response.text());const m=await response.json();assert.equal(m.report.trainCount,count);assert.deepEqual(m.report.testNoticeIds,model.report.testNoticeIds);}
+ const target=publicNotices.filter(n=>n.result).sort((a,b)=>b.predictionAt.localeCompare(a.predictionAt))[0];
+ await page.getByRole('button',{name:'모의투찰',exact:true}).click();await page.locator('.region-tabs').getByRole('button',{name:target.region,exact:true}).click();await page.getByLabel('공고 검색').fill(target.number);
+ const predictionResponse=page.waitForResponse(r=>r.url().endsWith('/api/predict')&&r.status()===200,{timeout:90000});
+ await page.locator('button.notice-card').filter({hasText:target.title}).first().click();const prediction=await (await predictionResponse).json();
+ assert.equal(prediction.predictionType,'regression');assert.equal(prediction.recommendationMethod,'direct-regression');assert.equal(prediction.candidates.length,1);assert.equal(prediction.condition.assumedPriceRank,null);
+ assert.equal(prediction.candidates[0].score,null);assert(!('regressionModel' in prediction));assert(!('historySnapshot' in prediction));
+ assert.equal((await page.getByLabel('예측 최종 사정률',{exact:true}).textContent()).trim(),prediction.candidates[0].rate+'%');
+ assert.equal(await page.getByRole('button',{name:'후보 산출',exact:true}).count(),0);
+ await page.screenshot({path:'outputs/regression-prediction-desktop.png',fullPage:true});
+ const savedResponse=page.waitForResponse(r=>r.url().endsWith('/api/save')&&r.status()===201);
+ await page.getByRole('button',{name:'예측값 저장',exact:true}).click();const saved=await (await savedResponse).json();assert.equal(saved.predictionType,'regression');assert.equal(saved.predictedFinalRate,prediction.predictedFinalRate);
+ await page.getByText('기록 상세',{exact:true}).waitFor();const detail=await (await page.request.get(base+'/api/record?id='+saved.id)).json();
+ const expected=target.result.expectedPriceWon/target.price.baseWon*100;assert.equal(detail.rateResult.actualFinalRate,expected);assert.equal(detail.rateResult.errorPP,prediction.predictedFinalRate-expected);
+ const metrics=await (await page.request.get(base+'/api/metrics?mode=practice')).json();assert.equal(metrics.finalRateCount,1);assert.equal(metrics.finalRateMAE,Math.abs(detail.rateResult.errorPP));
+ await page.reload({waitUntil:'networkidle'});const restored=await (await page.request.get(base+'/api/record?id='+saved.id)).json();assert.deepEqual(restored.rateResult,detail.rateResult);
+ const other=await browser.newPage();await other.goto(base,{waitUntil:'networkidle'});const denied=await other.request.get(base+'/api/record?id='+saved.id);assert.equal(denied.status(),422);assert.equal((await denied.json()).code,'RECORD_NOT_FOUND');await other.close();
+ await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'모델 학습',exact:true}).click();await page.getByRole('cell',{name:'Ridge 회귀',exact:true}).waitFor();await page.getByRole('status').filter({hasText:'학습 60건'}).waitFor();
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await page.screenshot({path:'outputs/regression-model-mobile.png',fullPage:true});
+ assert.deepEqual(errors,[]);writeFileSync('outputs/browser-regression.json',JSON.stringify({passed:true,trainingCounts:[30,60,200],validationCount:20,regressionResultCount:bootstrap.data.regressionResultCount,modelVersion:model.version,noticeId:target.id,predictedFinalRate:prediction.predictedFinalRate,actualFinalRate:expected,absoluteErrorPP:Math.abs(detail.rateResult.errorPP),guestIsolation:true,mobileOverflow:false,pageErrors:errors},null,2));
+ console.log('Regression browser workflow passed: train 30/60/200, predict, save, reload, final-rate errors, guest isolation, mobile.');
+}finally{await browser.close();}
