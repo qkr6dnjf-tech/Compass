@@ -1,0 +1,28 @@
+{
+  "variant": "rolling",
+  "model": "XGBoost",
+  "params": {
+    "subsample": 1.0,
+    "reg_lambda": 1,
+    "n_estimators": 600,
+    "min_child_weight": 15,
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "colsample_bytree": 0.8
+  },
+  "validation_MAE_pp": 0.6669811358571728,
+  "fold_sizes": [
+    {
+      "train": 1344,
+      "valid": 179
+    },
+    {
+      "train": 1533,
+      "valid": 220
+    },
+    {
+      "train": 1751,
+      "valid": 179
+    }
+  ]
+}

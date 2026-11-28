@@ -1,0 +1,28 @@
+{
+  "variant": "expanding",
+  "model": "LightGBM",
+  "params": {
+    "subsample": 0.8,
+    "reg_lambda": 10,
+    "num_leaves": 31,
+    "n_estimators": 600,
+    "min_child_samples": 15,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.8
+  },
+  "validation_MAE_pp": 0.6461862254055389,
+  "fold_sizes": [
+    {
+      "train": 1344,
+      "valid": 179
+    },
+    {
+      "train": 1533,
+      "valid": 220
+    },
+    {
+      "train": 1751,
+      "valid": 179
+    }
+  ]
+}

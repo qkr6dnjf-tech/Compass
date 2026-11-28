@@ -1,0 +1,8 @@
+{
+  "count": 2287,
+  "model": "XGBoost",
+  "variant": "expanding",
+  "maxFeatureGap": 1.7053025658242404e-13,
+  "maxPredictionGap": 0,
+  "matchedNativeModel": true
+}

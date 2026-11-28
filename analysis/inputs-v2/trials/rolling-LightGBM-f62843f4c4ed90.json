@@ -1,0 +1,28 @@
+{
+  "variant": "rolling",
+  "model": "LightGBM",
+  "params": {
+    "subsample": 1.0,
+    "reg_lambda": 1,
+    "num_leaves": 31,
+    "n_estimators": 400,
+    "min_child_samples": 60,
+    "learning_rate": 0.1,
+    "colsample_bytree": 0.8
+  },
+  "validation_MAE_pp": 0.6632367131828455,
+  "fold_sizes": [
+    {
+      "train": 1344,
+      "valid": 179
+    },
+    {
+      "train": 1533,
+      "valid": 220
+    },
+    {
+      "train": 1751,
+      "valid": 179
+    }
+  ]
+}
