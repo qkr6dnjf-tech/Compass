@@ -42,8 +42,11 @@ def matrix(features,columns,train,valid):
  return np.column_stack([num[train],a]),np.column_stack([num[valid],b]),encoder,numeric
 
 def metrics(y,p):
+ if np.any(y<=0): raise ValueError('Actual final rates must be positive for percentage errors')
  errors=p-y
+ percent_errors=100*errors/y
  return {'count':len(y),'MAE_pp':float(np.abs(errors).mean()),'RMSE_pp':float(np.sqrt(np.mean(errors**2))),
+ 'RMSPE_pct':float(np.sqrt(np.mean(percent_errors**2))),'MAPE_pct':float(np.abs(percent_errors).mean()),
  'bias_pp':float(errors.mean()),'R2':float(r2_score(y,p)),'within_0_05_pp':float((np.abs(errors)<=.05).mean()),'within_0_10_pp':float((np.abs(errors)<=.1).mean())}
 
 def trial(variant,kind,params,folds,y,key):

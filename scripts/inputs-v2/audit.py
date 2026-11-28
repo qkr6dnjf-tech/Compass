@@ -11,6 +11,9 @@ for (protocol,method),block in pred.groupby(['protocol','method']):
  mae=float(np.mean(abs(block.predicted_final_rate.to_numpy()-actual)));rmse=float(np.sqrt(np.mean((block.predicted_final_rate.to_numpy()-actual)**2)))
  summary=next(x for x in r['results'] if x['protocol']==protocol and x['method']==method)
  assert abs(mae-summary['MAE_pp'])<1e-9 and abs(rmse-summary['RMSE_pp'])<1e-9
+ relative=(block.predicted_final_rate.to_numpy()-actual)/actual*100
+ assert abs(np.mean(abs(relative))-summary['MAPE_pct'])<1e-9
+ assert abs(np.sqrt(np.mean(relative**2))-summary['RMSPE_pct'])<1e-9
  checks.append({'protocol':protocol,'method':method,'rows':len(block),'official_labels_reproduced':True,'MAE_pp':mae,'RMSE_pp':rmse})
 selected=json.loads((OUTPUT/'selected-before-test.json').read_text(encoding='utf-8'));trials=json.loads((OUTPUT/'hyperparameter-trials.json').read_text(encoding='utf-8'))
 assert len(trials)==96 and r['tuning_fits']==288
