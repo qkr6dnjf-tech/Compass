@@ -1,0 +1,25 @@
+{
+  "variant": "rolling",
+  "model": "RandomForest",
+  "params": {
+    "n_estimators": 200,
+    "min_samples_leaf": 30,
+    "max_features": 1.0,
+    "max_depth": null
+  },
+  "validation_MAE_pp": 0.6166485542949348,
+  "fold_sizes": [
+    {
+      "train": 1344,
+      "valid": 179
+    },
+    {
+      "train": 1533,
+      "valid": 220
+    },
+    {
+      "train": 1751,
+      "valid": 179
+    }
+  ]
+}

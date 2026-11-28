@@ -1,0 +1,28 @@
+{
+  "variant": "expanding",
+  "model": "XGBoost",
+  "params": {
+    "subsample": 0.8,
+    "reg_lambda": 10,
+    "n_estimators": 600,
+    "min_child_weight": 5,
+    "max_depth": 2,
+    "learning_rate": 0.1,
+    "colsample_bytree": 1.0
+  },
+  "validation_MAE_pp": 0.620905271762726,
+  "fold_sizes": [
+    {
+      "train": 1344,
+      "valid": 179
+    },
+    {
+      "train": 1533,
+      "valid": 220
+    },
+    {
+      "train": 1751,
+      "valid": 179
+    }
+  ]
+}

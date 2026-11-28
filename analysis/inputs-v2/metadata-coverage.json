@@ -1,0 +1,110 @@
+{
+  "ordering_agency": {
+    "known": 393,
+    "missing": 1894
+  },
+  "industry": {
+    "known": 393,
+    "missing": 1894
+  },
+  "scheduled_opening_at": {
+    "known": 393,
+    "missing": 1894
+  },
+  "demand_status": {
+    "unknown": 1894,
+    "same-as-ordering": 393
+  },
+  "by_year": {
+    "2009": {
+      "rows": 14,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2010": {
+      "rows": 11,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2011": {
+      "rows": 16,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2012": {
+      "rows": 7,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2013": {
+      "rows": 14,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2014": {
+      "rows": 9,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2015": {
+      "rows": 12,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2016": {
+      "rows": 13,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2017": {
+      "rows": 7,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2018": {
+      "rows": 54,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2019": {
+      "rows": 52,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2020": {
+      "rows": 11,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2021": {
+      "rows": 11,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2022": {
+      "rows": 422,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2023": {
+      "rows": 455,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2024": {
+      "rows": 426,
+      "ordering_agency": 0,
+      "scheduled_opening": 0
+    },
+    "2025": {
+      "rows": 399,
+      "ordering_agency": 39,
+      "scheduled_opening": 39
+    },
+    "2026": {
+      "rows": 354,
+      "ordering_agency": 354,
+      "scheduled_opening": 354
+    }
+  }
+}
