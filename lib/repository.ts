@@ -1,4 +1,4 @@
-import publicModels from '../data/public-models.json';
+import {publicModels} from './public-data.mjs';
 import { env } from 'cloudflare:workers';
 import { DomainError, validateNotice } from './domain.mjs';
 import { sharedNotices } from './daily-update';

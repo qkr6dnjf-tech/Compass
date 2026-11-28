@@ -55,6 +55,21 @@ npm run dev
 - 공고 가격조건 확인이 끝나지 않으면 금액 환산·저장을 보류합니다. 참여업체 전체가 확인되지 않으면 유효 모의순위를 부여하지 않습니다.
 - 금액 1순위, 동가, 번호 포함, 최종 낙찰·계약 체결을 구분합니다.
 
+## CatBoost · XGBoost · LightGBM 비교
+
+모의투찰에서 공고를 고른 뒤 **예측 모델**에서 세 모델을 바꿔 같은 공고의 추천값을 볼 수 있습니다. 해당 공고 예측시점까지 학습과 모델 선택이 끝난 버전만 목록에 표시됩니다. 모델 학습 탭의 **검증 성적**에서 버전별 결과를 확인할 수 있습니다.
+
+기본 트리 모델은 공개 공고 60건으로 학습했습니다. 기존 13개 특징과 단독 가격 1순위 라벨을 사용하며, 양성 후보에는 음성/양성 비율(최대 30배)의 가중치를 줍니다. 세 모델 모두 최대 깊이 4, 학습률 0.05, 부스팅 60회를 사용합니다. 개찰 후 7일을 가정하는 연구용 분할에서 선택 공고 10건의 후보 A 적중률로 자동 선택 버전을 정합니다. 동률 순서는 CatBoost, XGBoost, LightGBM입니다. 이후 10건에서 최종 성적을 계산합니다.
+
+웹 학습 버튼은 기존 ANN·부스팅 학습용입니다. 세 트리 모델 재학습은 저장소 루트에서 다음 명령을 실행하세요. Python 가상환경을 활성화한 뒤 실행하면 됩니다.
+
+```powershell
+python -m pip install -r scripts/requirements-trees.txt
+node scripts/train-trees.mjs 60 all
+```
+
+학습 결과를 `data/public-tree-models.json`에 저장합니다. 사이트를 다시 빌드하면 Worker가 저장된 트리를 직접 실행합니다. 한 모델만 별도 파일로 실험하려면 예를 들어 `node scripts/train-trees.mjs 60 xgboost xgboost-trial.json`을 실행하세요.
+
 ## 학습·검증
 
 `lib/domain.mjs`, `lib/model.mjs`를 Node 학습 프로그램과 배포된 Cloudflare Worker API가 공유합니다. 별도 Python 서버나 외부 모델 서버가 필요하지 않습니다.

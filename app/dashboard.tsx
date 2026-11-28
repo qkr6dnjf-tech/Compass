@@ -3,7 +3,7 @@ import {useEffect,useState,useCallback,useRef} from 'react';
 import {Compass,ArrowUpRight,ArrowRight,Plus,Check,ChevronRight,History,ChartNoAxesCombined,Database,ShieldCheck,SlidersHorizontal,Info,Upload,Download,FileText,ExternalLink,RefreshCw,MapPin,Leaf,Clock,Activity,X,Search,CheckCircle2,TriangleAlert} from 'lucide-react';
 import RankEstimates from './rank-estimates';
 import ModelPanel from './model-panel';
-import {architectureLabel} from '../lib/ann-config.mjs';
+import {architectureLabel,modelLabel} from '../lib/ann-config.mjs';
 import CollectedResult from './collected-result';
 import {referenceNotice} from '../lib/reference.mjs';
 import {SCHEMA_VERSION,REGIONS} from '../lib/domain.mjs';
@@ -22,22 +22,26 @@ export default function Dashboard(){
  const [trainingProgress,setTrainingProgress]=useState<Any>(null);
  const [noticePickerOpen,setNoticePickerOpen]=useState(false);
  const recommendationValueRef=useRef<HTMLDivElement>(null);
+ const [requestedVersion,setRequestedVersion]=useState('');
  const [autoLoading,setAutoLoading]=useState(false),[autoError,setAutoError]=useState(''),[autoAttempt,setAutoAttempt]=useState(0);
  const [tab,setTab]=useState('predict'),[data,setData]=useState<Any>(null),[error,setError]=useState(''),[noticeId,setNoticeId]=useState(''),[region,setRegion]=useState('전주'),[mode,setMode]=useState('practice'),[prediction,setPrediction]=useState<Any>(null),[choice,setChoice]=useState(''),[busy,setBusy]=useState(''),[toast,setToast]=useState(''),[record,setRecord]=useState<Any>(null),[dataInfo,setDataInfo]=useState<Any>(null),[manual,setManual]=useState(false),[query,setQuery]=useState(''),[metricMode,setMetricMode]=useState('live'),[metricRegion,setMetricRegion]=useState(''),[metricFrom,setMetricFrom]=useState(''),[metricTo,setMetricTo]=useState(''),[metrics,setMetrics]=useState<Any>(null),[revision,setRevision]=useState<string|null>(null);
  const refresh=useCallback(async()=>{try{const d=await api('bootstrap');setData(d);setError('');}catch(e:Any){setError(e.message);}},[]);
  useEffect(()=>{refresh();},[refresh]);
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),5000);return()=>clearTimeout(t);},[toast]);
  const selected=data?.notices.find((n:Any)=>n.id===noticeId),filtered=data?.notices.filter((n:Any)=>n.region===region&&(mode==='practice'?new Date(n.deadlineAt)<=new Date():new Date(n.deadlineAt)>new Date()&&!n.result)&&(!query||`${n.number} ${n.title}`.includes(query))).sort((a:Any,b:Any)=>mode==='practice'?b.deadlineAt.localeCompare(a.deadlineAt):a.deadlineAt.localeCompare(b.deadlineAt))||[];
+ const asOf=mode==='practice'?selected?.predictionAt:data?.now;
+ const treeVersions=data?.models.filter((m:Any)=>m.trainingConfig?.comparisonWinner&&m.trainingCutoff<asOf&&m.selectionCutoff<asOf)||[];
+ const modelVersion=treeVersions.some((m:Any)=>m.version===requestedVersion)?requestedVersion:'';
  useEffect(()=>{
   setPrediction(null);setChoice('');setAutoError('');setAutoLoading(false);
   if(!selected)return;
   const controller=new AbortController();setAutoLoading(true);
-  api('predict',{noticeId:selected.id,region:selected.region,mode,automatic:true},controller.signal)
+  api('predict',{noticeId:selected.id,region:selected.region,mode,automatic:true,modelVersion},controller.signal)
    .then(p=>{if(!controller.signal.aborted){setPrediction(p);setChoice(p.candidates[0].id);}})
    .catch(e=>{if(!controller.signal.aborted)setAutoError(e.message);})
    .finally(()=>{if(!controller.signal.aborted)setAutoLoading(false);});
   return()=>controller.abort();
- },[noticeId,mode,data?.data.resultCount,data?.models.at(-1)?.version,autoAttempt]);
+ },[noticeId,mode,data?.data.resultCount,data?.models.at(-1)?.version,modelVersion,autoAttempt]);
  useEffect(()=>{if(prediction&&prediction.notice.id===noticeId&&prediction.mode===mode)recommendationValueRef.current?.scrollIntoView({behavior:'smooth',block:'nearest'});},[prediction?.id]);
  useEffect(()=>{if(tab==='data')api('data').then(setDataInfo).catch(e=>setError(e.message));},[tab,data?.data.resultCount]);
  useEffect(()=>{if(tab==='records')api(`metrics?mode=${metricMode}&region=${encodeURIComponent(metricRegion)}&from=${encodeURIComponent(metricFrom?`${metricFrom}T00:00:00+09:00`:'')}&to=${encodeURIComponent(metricTo?`${metricTo}T23:59:59+09:00`:'')}`).then(setMetrics).catch(e=>setError(e.message));},[tab,metricMode,metricRegion,metricFrom,metricTo,data?.records.length]);
@@ -65,6 +69,7 @@ export default function Dashboard(){
       <section className="panel" aria-label="공고 선택"><div className="section-title"><div><span className="section-index">01</span><h2>{selected&&!noticePickerOpen?'선택한 공고':'공고 선택'}</h2></div><div className="notice-picker-actions"><span className="tag neutral">{mode==='practice'?'과거 연습':'개찰 전 기록'}</span>{selected&&<button type="button" className="secondary small" aria-expanded={noticePickerOpen} aria-controls="notice-picker-options" onClick={()=>setNoticePickerOpen(!noticePickerOpen)}>{noticePickerOpen?'목록 접기':'공고 변경'}</button>}</div></div>
        <div id="notice-picker-options">{selected&&!noticePickerOpen?<div className="notice-card selected"><NoticeSummary notice={selected} selected/></div>:<><div className="region-tabs">{REGIONS.map(r=><button key={r} className={region===r?'active':''} onClick={()=>{setRegion(r);setNoticeId('');}}><MapPin size={13}/>{r}</button>)}</div><label className="search"><Search size={17}/><input aria-label="공고 검색" value={query} onChange={e=>setQuery(e.target.value)} placeholder="등록된 공고명 또는 공고번호로 찾기"/></label>
        {filtered.length?filtered.map((n:Any)=><button key={n.id} className={`notice-card ${noticeId===n.id?'selected':''}`} onClick={()=>{setNoticeId(n.id);setNoticePickerOpen(false);setRevision(null);}}><NoticeSummary notice={n} selected={noticeId===n.id}/></button>):<Empty icon={FileText} title="조건에 맞는 등록 공고가 없습니다.">공고를 직접 등록하거나 자료 관리에서 파일을 가져오세요.</Empty>}</>}</div>
+       {selected&&treeVersions.length>0&&<label>예측 모델 <select value={modelVersion} onChange={e=>setRequestedVersion(e.target.value)}><option value="">자동 선택</option>{treeVersions.map((m:Any)=><option key={m.version} value={m.version}>{modelLabel(m)} · 학습 {m.report.trainCount}건</option>)}</select></label>}
        {selected&&<div className="notice-footer"><span>{selected.source.type==='official'?'공식 원문 출처':'수동 등록 자료'} · {selected.result?'개찰자료 등록됨':'개찰 결과 미확인'}</span>{selected.source.url&&<a href={selected.source.url} target="_blank" rel="noreferrer">공고 원문 <ExternalLink size={12}/></a>}</div>}
       </section>
      </div><aside className="right-rail"><section className="candidate-panel auto-recommendation" aria-label="추천 사정률"><div className="section-title"><div><span className="section-index light">02</span><h2>추천 사정률</h2></div><SlidersHorizontal size={17}/></div>
