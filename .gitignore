@@ -45,3 +45,7 @@ yarn-error.log*
 .DS_Store
 .tooling/
 outputs/
+
+# Versioned Python experiment scratch files
+__pycache__/
+analysis/inputs-v2/*.log

@@ -1,0 +1,163 @@
+{
+  "same_354_notices_for_all": true,
+  "all_scores_are_final_rate_errors": true,
+  "no_duplicate_notice_order": true,
+  "pre2026_validation_choices_reproduced": true,
+  "metrics": [
+    {
+      "protocol": "annual",
+      "method": "expanding/CatBoost",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6400069615642597,
+      "RMSE_pp": 0.7725193233137201
+    },
+    {
+      "protocol": "annual",
+      "method": "expanding/LightGBM",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6475102787480616,
+      "RMSE_pp": 0.781103743690892
+    },
+    {
+      "protocol": "annual",
+      "method": "expanding/RandomForest",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6447733176639516,
+      "RMSE_pp": 0.7768857936096785
+    },
+    {
+      "protocol": "annual",
+      "method": "expanding/XGBoost",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.636883316234054,
+      "RMSE_pp": 0.7679675814324611
+    },
+    {
+      "protocol": "annual",
+      "method": "past_mean",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6321253371484298,
+      "RMSE_pp": 0.7585299442976782
+    },
+    {
+      "protocol": "annual",
+      "method": "rolling/CatBoost",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6331770391834547,
+      "RMSE_pp": 0.760008340558078
+    },
+    {
+      "protocol": "annual",
+      "method": "rolling/LightGBM",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6519757031224857,
+      "RMSE_pp": 0.7813154421925751
+    },
+    {
+      "protocol": "annual",
+      "method": "rolling/RandomForest",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6404749273545568,
+      "RMSE_pp": 0.7657466766980003
+    },
+    {
+      "protocol": "annual",
+      "method": "rolling/XGBoost",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6396103905957031,
+      "RMSE_pp": 0.7661994348533179
+    },
+    {
+      "protocol": "monthly",
+      "method": "expanding/CatBoost",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6330246518190417,
+      "RMSE_pp": 0.7638619217194043
+    },
+    {
+      "protocol": "monthly",
+      "method": "expanding/LightGBM",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6384140649284209,
+      "RMSE_pp": 0.7651741488349031
+    },
+    {
+      "protocol": "monthly",
+      "method": "expanding/RandomForest",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6395609505052542,
+      "RMSE_pp": 0.7661328434416192
+    },
+    {
+      "protocol": "monthly",
+      "method": "expanding/XGBoost",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.626523976047745,
+      "RMSE_pp": 0.7552790821824682
+    },
+    {
+      "protocol": "monthly",
+      "method": "past_mean",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6321649878563054,
+      "RMSE_pp": 0.7585165166936615
+    },
+    {
+      "protocol": "monthly",
+      "method": "rolling/CatBoost",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6293321804227161,
+      "RMSE_pp": 0.7570565744274425
+    },
+    {
+      "protocol": "monthly",
+      "method": "rolling/LightGBM",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.639408062237518,
+      "RMSE_pp": 0.7715597670768787
+    },
+    {
+      "protocol": "monthly",
+      "method": "rolling/RandomForest",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6334332912034877,
+      "RMSE_pp": 0.7597036841326241
+    },
+    {
+      "protocol": "monthly",
+      "method": "rolling/XGBoost",
+      "rows": 354,
+      "official_labels_reproduced": true,
+      "MAE_pp": 0.6331560806915865,
+      "RMSE_pp": 0.7618387390429315
+    }
+  ],
+  "portable": {
+    "count": 2287,
+    "model": "XGBoost",
+    "variant": "expanding",
+    "maxFeatureGap": 1.7053025658242404e-13,
+    "maxPredictionGap": 0,
+    "matchedNativeModel": true
+  },
+  "source_dataset_sha256": "b8b1fcbca7618d8cbb1d461c60b591354321b104287c0802affcbed59080f845",
+  "configurations": 96,
+  "validation_fits": 288
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "final-rate-inputs-v2",
+  "base_commit": "4edd501c3f5aeda18d1fdbf253e168a906397e1e",
+  "branch": "experiment/final-rate-inputs-v2",
+  "categorical": [
+    "region",
+    "ordering_agency",
+    "demand_agency",
+    "industry"
+  ],
+  "raw_numeric": [
+    "base_won",
+    "opening_month_sin",
+    "opening_month_cos",
+    "opening_weekday",
+    "opening_year"
+  ],
+  "numeric_transform": "none: raw won/counts/year/weekday; only requested month sin/cos",
+  "month_encoding": "sin(2*pi*(month-1)/12), cos(2*pi*(month-1)/12), January=0 angle",
+  "weekday": "Monday=0, Sunday=6",
+  "categorical_encoding": "same train-only OneHotEncoder(handle_unknown=ignore) for all four models",
+  "variants": {
+    "rolling": "require >=30/100 historical cases for the corresponding mean/std; otherwise numeric NaN; keep notice and raw inputs",
+    "expanding": "all available historical results; mean needs >=1, sample std needs >=2"
+  },
+  "std_ddof": 1,
+  "unknown_agency_history_count": "NaN, NOT a pooled missing-agency count",
+  "known_agency_no_history_count": 0,
+  "missing_numeric": "native NaN handling by all four estimators; no mean/zero imputation",
+  "missing_demand_category": "omitted if same; unknown and omitted share an explicit missing category; no fabricated demand agency",
+  "label": "official expected_won / base_won * 100",
+  "target_transform": "none",
+  "prediction_clipping": false,
+  "metadata_policy": "use verified scheduled opening, never substitute actual opening in calendar inputs; unknown metadata remains missing",
+  "availability": "research assumption actual opening +7 days; historical cutoff uses canonical pre-deadline predictionAt when known, otherwise actual opening as research proxy",
+  "validation_folds": [
+    [
+      "2024-07-01",
+      "2025-01-01"
+    ],
+    [
+      "2025-01-01",
+      "2025-07-01"
+    ],
+    [
+      "2025-07-01",
+      "2026-01-01"
+    ]
+  ],
+  "test_start": "2026-01-01",
+  "selection_metric": "pre-2026 pooled validation final-rate MAE; no holdout model selection",
+  "primary_test": "pre-2026 weights frozen; causal history features updated at each notice reference",
+  "supplementary_test": "monthly refit with the SAME preselected hyperparameters, decided before either test is evaluated",
+  "latest_model": "refit selected variant/model to all currently available labels; only usable for future forecasts, not historical tests",
+  "seed": 20261128,
+  "trials_per_model_per_variant": 12,
+  "models": [
+    "RandomForest",
+    "CatBoost",
+    "XGBoost",
+    "LightGBM"
+  ],
+  "fit_workers": 2,
+  "threads_per_estimator": 2,
+  "baseline": "past final-rate mean, both frozen annual/monthly and causal online mean",
+  "metrics": [
+    "MAE_pp",
+    "RMSE_pp",
+    "bias_pp",
+    "R2",
+    "within_0_05_pp",
+    "within_0_10_pp"
+  ],
+  "test_reuse": "2026 data was used in earlier experiments; not a new independent external test"
+}

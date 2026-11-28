@@ -1,0 +1,26 @@
+{
+  "variant": "rolling",
+  "model": "CatBoost",
+  "params": {
+    "random_strength": 1,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10,
+    "iterations": 600,
+    "depth": 7
+  },
+  "validation_MAE_pp": 0.622296057383026,
+  "fold_sizes": [
+    {
+      "train": 1344,
+      "valid": 179
+    },
+    {
+      "train": 1533,
+      "valid": 220
+    },
+    {
+      "train": 1751,
+      "valid": 179
+    }
+  ]
+}

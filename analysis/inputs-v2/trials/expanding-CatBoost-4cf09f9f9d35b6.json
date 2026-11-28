@@ -1,0 +1,26 @@
+{
+  "variant": "expanding",
+  "model": "CatBoost",
+  "params": {
+    "random_strength": 0,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10,
+    "iterations": 400,
+    "depth": 5
+  },
+  "validation_MAE_pp": 0.6088790155432864,
+  "fold_sizes": [
+    {
+      "train": 1344,
+      "valid": 179
+    },
+    {
+      "train": 1533,
+      "valid": 220
+    },
+    {
+      "train": 1751,
+      "valid": 179
+    }
+  ]
+}
