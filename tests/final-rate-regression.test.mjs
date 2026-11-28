@@ -47,3 +47,8 @@ test('insufficient data never silently reduces the requested training count',()=
  const p=finalRateTrainingPlan(rows.slice(0,100),{trainingCount:200,now});assert(!p.ready);
  assert.throws(()=>trainFinalRateModel(rows.slice(0,100),{trainingCount:200,now}),e=>e.code==='INSUFFICIENT_TRAINING_DATA');
 });
+
+test('the base input preserves raw won values with no log or rounding',()=>{
+ const r=rows.at(-1),past=historyBeforeTarget(rows,new Date(r.referenceAt).toISOString(),r.id),at=new Date(r.referenceAt).toISOString();
+ assert.equal(regressionFeatures(r,past,at)[0],r.base);assert.equal(regressionFeatures({...r,base:r.base+1},past,at)[0]-regressionFeatures(r,past,at)[0],1);
+});

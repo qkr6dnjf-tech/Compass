@@ -35,3 +35,10 @@ test('an eligible saved regression model is used and corrupt weights cannot fall
  model.model.coefficients[0]=null;
  assert.throws(()=>automaticPrediction([model],publicNotices,target,target.predictionAt,{rankHistory:history}),e=>e.code==='MODEL_CORRUPT');
 });
+
+test('obsolete log-base models are not applied to raw-KRW features',()=>{
+ const rows=regressionHistory(history,publicNotices),model=trainFinalRateModel(rows,{trainingCount:30,now:'2026-09-01T00:00:00Z'});
+ model.schemaVersion='final-rate-ridge/1';model.trainingConfig.baseAmountTransform='log10';
+ const output=automaticPrediction([model],publicNotices,target,target.predictionAt,{rankHistory:history});
+ assert.equal(output.automaticDecision.fittedForNotice,true);assert.equal(output.trainingConfig.baseAmountTransform,'raw-won');
+});

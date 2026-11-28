@@ -16,7 +16,7 @@ try{
  await page.getByRole('status').filter({hasText:'학습 60건'}).waitFor({timeout:60000});assert.equal(await page.getByLabel('ANN 은닉층 구성').count(),0);
  const trainedResponse=page.waitForResponse(r=>r.url().endsWith('/api/train')&&r.status()===200,{timeout:90000});
  await page.getByRole('button',{name:'60건 학습 실행',exact:true}).click();const model=await (await trainedResponse).json();
- assert.equal(model.predictionType,'regression');assert.equal(model.model.type,'ridge-regression');assert.equal(model.report.trainCount,60);assert.equal(model.report.testCount,20);
+ assert.equal(model.predictionType,'regression');assert.equal(model.trainingConfig.baseAmountTransform,'raw-won');assert.equal(model.model.type,'ridge-regression');assert.equal(model.report.trainCount,60);assert.equal(model.report.testCount,20);
  await page.getByRole('cell',{name:'Ridge 회귀',exact:true}).waitFor();await page.screenshot({path:'outputs/regression-model-desktop.png',fullPage:true});
  const headers={Origin:base};
  for(const count of [30,200]){const response=await page.request.post(base+'/api/train',{headers,data:{trainingCount:count}});assert(response.ok(),await response.text());const m=await response.json();assert.equal(m.report.trainCount,count);assert.deepEqual(m.report.testNoticeIds,model.report.testNoticeIds);}

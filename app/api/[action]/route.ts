@@ -9,7 +9,7 @@ import { requestIdentity,checkWriteOrigin } from '../../../lib/browser-identity.
 import { database,list,get,put,statement,notices,modelVersions,auditEvent,audits } from '../../../lib/repository';
 import { DomainError,need,REGIONS,SCHEMA_VERSION,validateNotice,analysis,evaluateAmount,repeatPatterns,rankedPrices,historyBefore } from '../../../lib/domain.mjs';
 import {validateModel} from '../../../lib/model.mjs';
-import {regressionHistory,finalRateTrainingPlan,trainFinalRateModel,validateRegressionModel} from '../../../lib/final-rate-regression.mjs';
+import {REGRESSION_VERSION,regressionHistory,finalRateTrainingPlan,trainFinalRateModel,validateRegressionModel} from '../../../lib/final-rate-regression.mjs';
 import { makeSimulation,summarize,finalRateResult } from '../../../lib/records.mjs';
 export const dynamic='force-dynamic';
 async function hash(value:any){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)));return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join('');}
@@ -44,7 +44,7 @@ async function handler(req:Request,params:Promise<{action:string}>){
    const asOf=input.mode==='practice'?n.predictionAt:now;
    const rows=mergedRankHistory(await list('official:g2b-daily','official-update'));
    const storedModels=await modelVersions(owner);
-   if(input.modelVersion)need(storedModels.some(m=>m.version===input.modelVersion&&m.predictionType==='regression'),'REGRESSION_MODEL_REQUIRED','최종 사정률 회귀 모델을 선택하세요.');
+   if(input.modelVersion)need(storedModels.some(m=>m.version===input.modelVersion&&m.schemaVersion===REGRESSION_VERSION&&m.predictionType==='regression'),'REGRESSION_MODEL_REQUIRED','최종 사정률 회귀 모델을 선택하세요.');
    const {regressionModel,historySnapshot,...output}=automaticPrediction(input.modelVersion?storedModels.filter(m=>m.version===input.modelVersion):storedModels,ns,n,asOf,{rankHistory:rows});
    const ids=new Set(output.automaticDecision.historyIds);
    const prediction={...output,id:crypto.randomUUID(),userId:owner,createdAt:now,mode:input.mode,notice:{...n,result:null},
@@ -77,7 +77,7 @@ async function handler(req:Request,params:Promise<{action:string}>){
   }
   if(action==='model'&&req.method==='GET'){
    const m=(await modelVersions(owner)).find(m=>m.version===url.searchParams.get('version'));need(m,'MODEL_NOT_FOUND','저장된 모델이 없습니다.');
-   if(m.predictionType==='regression')validateRegressionModel(m);else validateModel(m);return reply(m);
+   if(m.predictionType==='regression'){if(m.schemaVersion===REGRESSION_VERSION)validateRegressionModel(m);}else validateModel(m);return reply(m);
   }
   if(action==='export'&&req.method==='GET')return reply({schemaVersion:SCHEMA_VERSION,exportedAt:now,notices:await notices(owner),models:await modelVersions(owner),predictions:await list(owner,'prediction'),simulations:await list(owner,'simulation')});
   if(action==='data'&&req.method==='GET')return reply({audits:await audits(owner),patterns:repeatPatterns(await notices(owner))});
