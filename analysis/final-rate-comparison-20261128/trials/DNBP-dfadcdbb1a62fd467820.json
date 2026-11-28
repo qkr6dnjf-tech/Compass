@@ -1,0 +1,56 @@
+{
+  "name": "DNBP",
+  "kind": "DNBP",
+  "mode": "dnbp",
+  "trial": 5,
+  "window": 30,
+  "params": {
+    "learning_rate_init": 0.0003,
+    "hidden_layer_sizes": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "alpha": 10.0,
+    "activation": "relu"
+  },
+  "input_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "validation_final_MAE_pp": 0.6233710086781675,
+  "fold_diagnostics": [
+    {
+      "seconds": 25.326579000102356,
+      "iterations": 2278,
+      "iteration_limit": false,
+      "train_count": 30
+    },
+    {
+      "seconds": 12.633760700002313,
+      "iterations": 2279,
+      "iteration_limit": false,
+      "train_count": 30
+    },
+    {
+      "seconds": 16.527951899915934,
+      "iterations": 2268,
+      "iteration_limit": false,
+      "train_count": 30
+    }
+  ]
+}

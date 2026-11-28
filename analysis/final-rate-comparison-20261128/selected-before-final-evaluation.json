@@ -1,0 +1,104 @@
+{
+  "direct": "Ridge",
+  "historical_mean": {
+    "scope": "all",
+    "window": null,
+    "validation_final_MAE_pp": 0.614644323679163
+  },
+  "DNBP": {
+    "name": "DNBP",
+    "kind": "DNBP",
+    "mode": "dnbp",
+    "trial": 27,
+    "window": null,
+    "params": {
+      "learning_rate_init": 0.0003,
+      "hidden_layer_sizes": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "alpha": 0.01,
+      "activation": "relu"
+    },
+    "input_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "validation_final_MAE_pp": 0.6109362222319707,
+    "fold_diagnostics": [
+      {
+        "seconds": 5.07054360001348,
+        "iterations": 438,
+        "iteration_limit": false,
+        "train_count": 1208
+      },
+      {
+        "seconds": 10.76863219984807,
+        "iterations": 739,
+        "iteration_limit": false,
+        "train_count": 1397
+      },
+      {
+        "seconds": 6.1926810999866575,
+        "iterations": 371,
+        "iteration_limit": false,
+        "train_count": 1615
+      }
+    ]
+  },
+  "DNBP_history": {
+    "name": "DNBP_history",
+    "kind": "DNBP",
+    "mode": "dnbp_history",
+    "trial": 5,
+    "window": 30,
+    "params": {
+      "learning_rate_init": 0.0003,
+      "hidden_layer_sizes": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "alpha": 10.0,
+      "activation": "relu"
+    },
+    "input_indices": null,
+    "validation_final_MAE_pp": 0.7713895657788195,
+    "fold_diagnostics": [
+      {
+        "seconds": 5.733165699988604,
+        "iterations": 3000,
+        "iteration_limit": true,
+        "train_count": 30
+      },
+      {
+        "seconds": 4.566817000042647,
+        "iterations": 2673,
+        "iteration_limit": false,
+        "train_count": 30
+      },
+      {
+        "seconds": 2.44140369980596,
+        "iterations": 2644,
+        "iteration_limit": false,
+        "train_count": 30
+      }
+    ]
+  }
+}

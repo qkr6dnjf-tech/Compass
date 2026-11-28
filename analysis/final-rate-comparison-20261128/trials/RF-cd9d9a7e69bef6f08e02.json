@@ -1,0 +1,35 @@
+{
+  "name": "RF",
+  "kind": "RF",
+  "mode": "direct",
+  "trial": 20,
+  "window": 200,
+  "params": {
+    "n_estimators": 300,
+    "min_samples_leaf": 5,
+    "max_features": 1.0,
+    "max_depth": 3
+  },
+  "input_indices": null,
+  "validation_final_MAE_pp": 0.6169437777204639,
+  "fold_diagnostics": [
+    {
+      "seconds": 2.590933999978006,
+      "iterations": 0,
+      "iteration_limit": false,
+      "train_count": 200
+    },
+    {
+      "seconds": 2.1700313000474125,
+      "iterations": 0,
+      "iteration_limit": false,
+      "train_count": 200
+    },
+    {
+      "seconds": 2.0529882998671383,
+      "iterations": 0,
+      "iteration_limit": false,
+      "train_count": 200
+    }
+  ]
+}

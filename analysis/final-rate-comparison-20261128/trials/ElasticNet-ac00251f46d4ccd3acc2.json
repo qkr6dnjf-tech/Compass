@@ -1,0 +1,33 @@
+{
+  "name": "ElasticNet",
+  "kind": "ElasticNet",
+  "mode": "direct",
+  "trial": 6,
+  "window": 30,
+  "params": {
+    "l1_ratio": 0.1,
+    "alpha": 1.0
+  },
+  "input_indices": null,
+  "validation_final_MAE_pp": 0.8708209088265634,
+  "fold_diagnostics": [
+    {
+      "seconds": 0.009555099997669458,
+      "iterations": 18,
+      "iteration_limit": false,
+      "train_count": 30
+    },
+    {
+      "seconds": 0.006246300181373954,
+      "iterations": 32,
+      "iteration_limit": false,
+      "train_count": 30
+    },
+    {
+      "seconds": 0.008111599832773209,
+      "iterations": 14,
+      "iteration_limit": false,
+      "train_count": 30
+    }
+  ]
+}

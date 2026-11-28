@@ -1,0 +1,38 @@
+{
+  "name": "ANN",
+  "kind": "ANN",
+  "mode": "direct",
+  "trial": 9,
+  "window": 60,
+  "params": {
+    "learning_rate_init": 0.001,
+    "hidden_layer_sizes": [
+      64,
+      64
+    ],
+    "alpha": 0.1,
+    "activation": "tanh"
+  },
+  "input_indices": null,
+  "validation_final_MAE_pp": 1.536035860780707,
+  "fold_diagnostics": [
+    {
+      "seconds": 12.144358100136742,
+      "iterations": 1929,
+      "iteration_limit": false,
+      "train_count": 60
+    },
+    {
+      "seconds": 14.430028400151059,
+      "iterations": 2162,
+      "iteration_limit": false,
+      "train_count": 60
+    },
+    {
+      "seconds": 10.71066420013085,
+      "iterations": 1584,
+      "iteration_limit": false,
+      "train_count": 60
+    }
+  ]
+}

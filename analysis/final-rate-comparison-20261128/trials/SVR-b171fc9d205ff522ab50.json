@@ -1,0 +1,34 @@
+{
+  "name": "SVR",
+  "kind": "SVR",
+  "mode": "direct",
+  "trial": 30,
+  "window": null,
+  "params": {
+    "gamma": 0.01,
+    "epsilon": 0.3,
+    "C": 0.3
+  },
+  "input_indices": null,
+  "validation_final_MAE_pp": 0.6139766687634582,
+  "fold_diagnostics": [
+    {
+      "seconds": 0.24227220006287098,
+      "iterations": 684,
+      "iteration_limit": false,
+      "train_count": 1208
+    },
+    {
+      "seconds": 0.3983334999065846,
+      "iterations": 807,
+      "iteration_limit": false,
+      "train_count": 1397
+    },
+    {
+      "seconds": 0.30402310006320477,
+      "iterations": 920,
+      "iteration_limit": false,
+      "train_count": 1615
+    }
+  ]
+}

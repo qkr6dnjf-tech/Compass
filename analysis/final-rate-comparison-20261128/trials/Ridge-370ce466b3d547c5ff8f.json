@@ -1,0 +1,32 @@
+{
+  "name": "Ridge",
+  "kind": "Ridge",
+  "mode": "direct",
+  "trial": 18,
+  "window": 200,
+  "params": {
+    "alpha": 0.01
+  },
+  "input_indices": null,
+  "validation_final_MAE_pp": 2.470019886403707,
+  "fold_diagnostics": [
+    {
+      "seconds": 0.094299899879843,
+      "iterations": 0,
+      "iteration_limit": false,
+      "train_count": 200
+    },
+    {
+      "seconds": 0.028714500134810805,
+      "iterations": 0,
+      "iteration_limit": false,
+      "train_count": 200
+    },
+    {
+      "seconds": 0.04593950021080673,
+      "iterations": 0,
+      "iteration_limit": false,
+      "train_count": 200
+    }
+  ]
+}

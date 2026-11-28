@@ -1,0 +1,183 @@
+{
+  "analysis_type": "Supplementary monthly-cutoff sensitivity analysis added after the frozen-year experiment.",
+  "no_retuning": true,
+  "preselected_direct": "Ridge",
+  "count": 354,
+  "protocol": "Same training pool refreshed at each month start, seven-day embargo, all historical input features frozen at the SAME monthly cutoff for both training and test notices. All original pre-2026 selected hyperparameters held fixed.",
+  "results": [
+    {
+      "method": "ElasticNet",
+      "MAE_pp": 0.6303786673034578,
+      "RMSE_pp": 0.7567102991263508,
+      "bias_pp": -0.028283328599078884,
+      "median_absolute_error_pp": 0.5779928637284897,
+      "within_0_01_pp": 0.01694915254237288,
+      "within_0_05_pp": 0.05367231638418079,
+      "within_0_10_pp": 0.0903954802259887,
+      "paired_vs_mean": {
+        "MAE_difference_vs_mean_pp": -0.0018888243277323878,
+        "month_block_bootstrap_95pct": [
+          -0.006271067996435661,
+          0.0029321341358659863
+        ],
+        "months": 11,
+        "resamples": 3000
+      }
+    },
+    {
+      "method": "RF",
+      "MAE_pp": 0.6305841496339998,
+      "RMSE_pp": 0.7606714020718097,
+      "bias_pp": -0.023122543993936782,
+      "median_absolute_error_pp": 0.5625231638894803,
+      "within_0_01_pp": 0.014124293785310734,
+      "within_0_05_pp": 0.05084745762711865,
+      "within_0_10_pp": 0.096045197740113,
+      "paired_vs_mean": {
+        "MAE_difference_vs_mean_pp": -0.0016833419971905015,
+        "month_block_bootstrap_95pct": [
+          -0.015037959819031691,
+          0.01242856848260834
+        ],
+        "months": 11,
+        "resamples": 3000
+      }
+    },
+    {
+      "method": "ANN",
+      "MAE_pp": 0.6320974045815603,
+      "RMSE_pp": 0.7585148945217954,
+      "bias_pp": -0.04384350251545084,
+      "median_absolute_error_pp": 0.5831846561812952,
+      "within_0_01_pp": 0.014124293785310734,
+      "within_0_05_pp": 0.0423728813559322,
+      "within_0_10_pp": 0.1016949152542373,
+      "paired_vs_mean": {
+        "MAE_difference_vs_mean_pp": -0.0001700870496299648,
+        "month_block_bootstrap_95pct": [
+          -0.00042426725741678454,
+          9.929437279836622e-05
+        ],
+        "months": 11,
+        "resamples": 3000
+      }
+    },
+    {
+      "method": "past_mean_all",
+      "MAE_pp": 0.6322674916311902,
+      "RMSE_pp": 0.7587282644476202,
+      "bias_pp": -0.04702501230458598,
+      "median_absolute_error_pp": 0.5832376911797112,
+      "within_0_01_pp": 0.014124293785310734,
+      "within_0_05_pp": 0.0423728813559322,
+      "within_0_10_pp": 0.1016949152542373,
+      "paired_vs_mean": {
+        "MAE_difference_vs_mean_pp": 0.0,
+        "month_block_bootstrap_95pct": [
+          0.0,
+          0.0
+        ],
+        "months": 11,
+        "resamples": 3000
+      }
+    },
+    {
+      "method": "SVR",
+      "MAE_pp": 0.6358574390824405,
+      "RMSE_pp": 0.7598956699941926,
+      "bias_pp": -0.0215336931770179,
+      "median_absolute_error_pp": 0.5826562384170941,
+      "within_0_01_pp": 0.011299435028248588,
+      "within_0_05_pp": 0.05367231638418079,
+      "within_0_10_pp": 0.0847457627118644,
+      "paired_vs_mean": {
+        "MAE_difference_vs_mean_pp": 0.003589947451250244,
+        "month_block_bootstrap_95pct": [
+          -0.0033867049895971975,
+          0.015670875042033273
+        ],
+        "months": 11,
+        "resamples": 3000
+      }
+    },
+    {
+      "method": "kNN",
+      "MAE_pp": 0.6361567543870876,
+      "RMSE_pp": 0.7651143021754161,
+      "bias_pp": 0.027186151742345628,
+      "median_absolute_error_pp": 0.5908638354626348,
+      "within_0_01_pp": 0.00847457627118644,
+      "within_0_05_pp": 0.04519774011299435,
+      "within_0_10_pp": 0.08192090395480225,
+      "paired_vs_mean": {
+        "MAE_difference_vs_mean_pp": 0.003889262755897438,
+        "month_block_bootstrap_95pct": [
+          -0.00749133733842592,
+          0.014429803795633746
+        ],
+        "months": 11,
+        "resamples": 3000
+      }
+    },
+    {
+      "method": "DNBP",
+      "MAE_pp": 0.6399350063720379,
+      "RMSE_pp": 0.7658689151516139,
+      "bias_pp": -0.03826788330504342,
+      "median_absolute_error_pp": 0.5845499279227866,
+      "within_0_01_pp": 0.005649717514124294,
+      "within_0_05_pp": 0.03389830508474576,
+      "within_0_10_pp": 0.0847457627118644,
+      "paired_vs_mean": {
+        "MAE_difference_vs_mean_pp": 0.007667514740847679,
+        "month_block_bootstrap_95pct": [
+          0.004361666730260391,
+          0.011340141536327314
+        ],
+        "months": 11,
+        "resamples": 3000
+      }
+    },
+    {
+      "method": "DNBP_history",
+      "MAE_pp": 0.6419133960298012,
+      "RMSE_pp": 0.7737652456469557,
+      "bias_pp": 0.009486665308718077,
+      "median_absolute_error_pp": 0.5936729109885732,
+      "within_0_01_pp": 0.002824858757062147,
+      "within_0_05_pp": 0.03954802259887006,
+      "within_0_10_pp": 0.09322033898305085,
+      "paired_vs_mean": {
+        "MAE_difference_vs_mean_pp": 0.009645904398610931,
+        "month_block_bootstrap_95pct": [
+          -0.0010531260911661885,
+          0.020963569278226506
+        ],
+        "months": 11,
+        "resamples": 3000
+      }
+    },
+    {
+      "method": "Ridge",
+      "MAE_pp": 0.6535638068271225,
+      "RMSE_pp": 0.7894457789580237,
+      "bias_pp": -0.006455171498693868,
+      "median_absolute_error_pp": 0.6115615652396258,
+      "within_0_01_pp": 0.00847457627118644,
+      "within_0_05_pp": 0.05084745762711865,
+      "within_0_10_pp": 0.08757062146892655,
+      "paired_vs_mean": {
+        "MAE_difference_vs_mean_pp": 0.02129631519593225,
+        "month_block_bootstrap_95pct": [
+          -0.0005566086992893003,
+          0.04349675013125493
+        ],
+        "months": 11,
+        "resamples": 3000
+      }
+    }
+  ],
+  "all_methods_same_354_cases": true,
+  "CSV_metrics_independently_recomputed": true,
+  "seconds": 63.369489199947566
+}

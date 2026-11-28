@@ -1,0 +1,40 @@
+{
+  "name": "DNBP_history",
+  "kind": "DNBP",
+  "mode": "dnbp_history",
+  "trial": 10,
+  "window": 60,
+  "params": {
+    "learning_rate_init": 0.0003,
+    "hidden_layer_sizes": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "alpha": 1.0,
+    "activation": "tanh"
+  },
+  "input_indices": null,
+  "validation_final_MAE_pp": 1.230248382543198,
+  "fold_diagnostics": [
+    {
+      "seconds": 1.817946800030768,
+      "iterations": 3000,
+      "iteration_limit": true,
+      "train_count": 60
+    },
+    {
+      "seconds": 4.608805899973959,
+      "iterations": 3000,
+      "iteration_limit": true,
+      "train_count": 60
+    },
+    {
+      "seconds": 3.8094458000268787,
+      "iterations": 2729,
+      "iteration_limit": false,
+      "train_count": 60
+    }
+  ]
+}

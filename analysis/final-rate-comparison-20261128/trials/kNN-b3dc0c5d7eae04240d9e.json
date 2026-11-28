@@ -1,0 +1,34 @@
+{
+  "name": "kNN",
+  "kind": "kNN",
+  "mode": "direct",
+  "trial": 21,
+  "window": 200,
+  "params": {
+    "weights": "uniform",
+    "p": 1,
+    "n_neighbors": 5
+  },
+  "input_indices": null,
+  "validation_final_MAE_pp": 0.6333343991748396,
+  "fold_diagnostics": [
+    {
+      "seconds": 0.0322155999019742,
+      "iterations": 0,
+      "iteration_limit": false,
+      "train_count": 200
+    },
+    {
+      "seconds": 0.02162540005519986,
+      "iterations": 0,
+      "iteration_limit": false,
+      "train_count": 200
+    },
+    {
+      "seconds": 0.026219499995931983,
+      "iterations": 0,
+      "iteration_limit": false,
+      "train_count": 200
+    }
+  ]
+}
